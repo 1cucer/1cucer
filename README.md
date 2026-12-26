@@ -1,46 +1,22 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
-  <img alt="The House of Cucer. Built to outlive us." src="./assets/banner-light.svg" width="100%">
-</picture>
+<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/hero-dark-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/hero-light-still.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg"><img alt="The house of Cucer. Built to outlive us." src="./assets/hero-light.svg" width="100%"></picture>
 
-### One founder. One name. One red.
-
-Senior AI engineer and quantitative trader in Munich. I build Android and iOS apps, AI assistants and automation, delivered end to end.
-
-[LinkedIn](https://www.linkedin.com/in/cucer) · [Weekly newsletter](https://www.linkedin.com/newsletters/cucer-intelligence-7034097027214946304/) · [Work with me](https://www.linkedin.com/company/cucer-intelligence)
-
-## The four houses
-
-<p>
-  <a href="https://www.linkedin.com/company/cucer-holdings"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/holdings-dark.svg"><img alt="Holdings. What we keep." src="./assets/holdings-light.svg" width="49%"></picture></a>
-  <a href="https://www.linkedin.com/company/cucer-intelligence"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/intelligence-dark.svg"><img alt="Intelligence. What we build." src="./assets/intelligence-light.svg" width="49%"></picture></a>
-  <a href="https://www.linkedin.com/company/cucer-luxury"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/luxury-dark.svg"><img alt="Luxury. What we choose." src="./assets/luxury-light.svg" width="49%"></picture></a>
-  <a href="https://www.linkedin.com/company/cucer-media"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/media-dark.svg"><img alt="Media. What we remember." src="./assets/media-light.svg" width="49%"></picture></a>
+<p align="center">
+  <a href="https://www.linkedin.com/in/cucer"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/linkedin-dark-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/linkedin-light-still.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/linkedin-dark.svg"><img alt="LinkedIn" src="./assets/linkedin-light.svg" width="32%"></picture></a>
+  <a href="https://www.linkedin.com/newsletters/cucer-intelligence-7034097027214946304/"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/newsletter-dark-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/newsletter-light-still.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/newsletter-dark.svg"><img alt="Weekly newsletter" src="./assets/newsletter-light.svg" width="32%"></picture></a>
+  <a href="https://www.linkedin.com/company/cucer-intelligence"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/work-dark-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/work-light-still.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/work-dark.svg"><img alt="Work with me" src="./assets/work-light.svg" width="32%"></picture></a>
 </p>
 
-## What I build
+<p align="center">
+  <a href="https://www.linkedin.com/company/cucer-holdings"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/holdings-dark-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/holdings-light-still.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/holdings-dark.svg"><img alt="Holdings. What we keep." src="./assets/holdings-light.svg" width="49%"></picture></a>
+  <a href="https://www.linkedin.com/company/cucer-intelligence"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/intelligence-dark-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/intelligence-light-still.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/intelligence-dark.svg"><img alt="Intelligence. What we build." src="./assets/intelligence-light.svg" width="49%"></picture></a>
+  <a href="https://www.linkedin.com/company/cucer-luxury"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/luxury-dark-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/luxury-light-still.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/luxury-dark.svg"><img alt="Luxury. What we choose." src="./assets/luxury-light.svg" width="49%"></picture></a>
+  <a href="https://www.linkedin.com/company/cucer-media"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/media-dark-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/media-light-still.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/media-dark.svg"><img alt="Media. What we remember." src="./assets/media-light.svg" width="49%"></picture></a>
+</p>
 
-| Area | What you get |
-| :-- | :-- |
-| **Mobile** | Android and iOS apps, Kotlin Multiplatform |
-| **AI** | Assistants, automation and integrations |
-| **Web** | Websites, web design, hosting, maintenance and SEO |
+<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/build-dark-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/build-light-still.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/build-dark.svg"><img alt="What I build. Mobile: Android and iOS from one Kotlin core. AI: assistants, automation, integrations. Web: design, build, hosting, SEO." src="./assets/build-light.svg" width="100%"></picture>
 
-<details>
-<summary><b>Background</b></summary>
-<br>
+<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/years-dark-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/years-light-still.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/years-dark.svg"><img alt="Fashion since 2018, software since 2021, trading since 2022, the House in 2026. Senior AI engineer and quantitative trader. More than 2,500 algorithm problems solved." src="./assets/years-light.svg" width="100%"></picture>
 
-Software engineer since 2021, proprietary trader since 2022, in fashion since 2018. Bachelor of Engineering in Computer Science. More than 2,500 algorithm problems solved.
+<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/rules-dark-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/rules-light-still.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/rules-dark.svg"><img alt="Built with AI, finished by hand. Rarity over quantity. Risk first. Return second. Every piece, yours to keep." src="./assets/rules-light.svg" width="100%"></picture>
 
-</details>
-
-<details>
-<summary><b>The rules</b></summary>
-<br>
-
-- Built with AI, finished by hand.
-- Rarity over quantity.
-- Risk first. Return second.
-- Every file, every word, every piece: yours to keep.
-
-</details>
+<p align="center"><img alt="Profile views" src="https://komarev.com/ghpvc/?username=1cucer&color=E71419&style=flat-square&label=visitors+to+the+house"></p>
