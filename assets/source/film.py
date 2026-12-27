@@ -7,7 +7,7 @@ import math, sys, os, subprocess, random
 import numpy as np
 from numba import njit, prange
 from PIL import Image, ImageDraw, ImageFont
-HERE=os.path.dirname(os.path.abspath(__file__)); TAU=math.tau; T=12.; FPS=20; N=int(T*FPS)
+HERE=os.path.dirname(os.path.abspath(__file__)); TAU=math.tau; T=12.; FPS=30; N=int(T*FPS)
 RED=np.array([231,20,25],np.float32); BLACK=np.zeros(3,np.float32)
 
 # ---------- drawing ----------
@@ -120,13 +120,13 @@ class Thread:
 class Cloud:
     """A solid made of particles: P(n) gives points in space, spin turns it, and the skin breathes."""
     def __init__(s,w,P,cx,cy,S,pitch=.3,sym=1,turns=1,light=1.,air=.12,bob=6,yaw0=.35,loose=.10):
-        R=w.R; s.w=w; s.P=P; n=len(P); s.cx,s.cy,s.S,s.pitch,s.spin,s.bob,s.yaw0=cx,cy,S,pitch,TAU/sym*turns,bob,yaw0
+        R=w.R; s.w=w; s.sym=sym; P=P[:len(P)//sym]; s.P=P; n=len(P); s.cx,s.cy,s.S,s.pitch,s.spin,s.bob,s.yaw0=cx,cy,S,pitch,TAU/sym*turns,bob,yaw0
         s.p=R.uniform(0,TAU,(4,n)); s.a=.006+R.random(n)**4*.05; s.b=(R.random(n)**2*1.0+.14)*light; s.off=R.random(n)<air; s.out=R.uniform(.1,.55,n); s.m=R.integers(1,4,n); s.c=R.random(n)<.03
     def __call__(s,t,out):
         c=TAU*t/T; P=s.P; g=np.where(s.off,s.out*np.sin(c/2*1+s.p[3]/2)**2*0+s.out*(.5-.5*np.cos(c+s.p[3])),0)  # some leave the surface and come home
         X=P[:,0]*(1+g)+s.a*np.sin(c*s.m+s.p[0]); Y=P[:,1]*(1+g*.6)+s.a*np.cos(c*s.m+s.p[1])+g*.12; Z=P[:,2]*(1+g)+s.a*np.sin(c*s.m+s.p[2])
-        yaw=s.yaw0+s.spin*t/T+g*1.1; X,Z=X*np.cos(yaw)+Z*np.sin(yaw),Z*np.cos(yaw)-X*np.sin(yaw); q=s.pitch+.05*math.sin(c); Y,Z=Y*math.cos(q)-Z*math.sin(q),Y*math.sin(q)+Z*math.cos(q)
-        k=3.6/(3.6-Z); x=s.cx+X*k*s.S; y=s.cy-Y*k*s.S+s.bob*math.sin(c); b=s.b*np.clip(.62+.5*Z,.14,1.5)*(1-.75*np.minimum(1,g*2.4)); x,y=s.w.push(x,y,t,.55); out.add(x,y,b,0); out.add(x[s.c],y[s.c],b[s.c]*2.4,2)
+        k=np.repeat(np.arange(s.sym),len(P))*TAU/s.sym; X,Y,Z,g,sb,sc=[np.tile(v,s.sym) for v in (X,Y,Z,g,s.b,s.c)]; yaw=s.yaw0+s.spin*t/T+g*1.1+k; X,Z=X*np.cos(yaw)+Z*np.sin(yaw),Z*np.cos(yaw)-X*np.sin(yaw); q=s.pitch+.05*math.sin(c); Y,Z=Y*math.cos(q)-Z*math.sin(q),Y*math.sin(q)+Z*math.cos(q)
+        k=3.6/(3.6-Z); x=s.cx+X*k*s.S; y=s.cy-Y*k*s.S+s.bob*math.sin(c); b=sb*np.clip(.62+.5*Z,.14,1.5)*(1-.75*np.minimum(1,g*2.4)); x,y=s.w.push(x,y,t,.55); out.add(x,y,b,0); out.add(x[sc],y[sc],b[sc]*2.4,2)
 class Out:
     def __init__(s,W,H,K): s.K=K; s.h,s.w=round(H*K),round(W*K); s.L=[np.zeros((s.h,s.w),np.float32) for _ in range(3)]; s.D=np.zeros((s.h,s.w),np.float32); s.S=np.zeros((s.h,s.w),np.float32)
     def add(s,x,y,b,size): splat(s.L[size],f32(x)*s.K,f32(y)*s.K,f32(b))
@@ -153,7 +153,7 @@ def sphere(R,n): a=R.uniform(0,TAU,n); u=R.uniform(-1,1,n); q=np.sqrt(1-u*u); re
 
 class Hole:
     """A black hole. Inner particles fly, outer ones drift; the side that comes towards us burns brighter."""
-    def __init__(s,w,cx,cy,S,tilt=.2,roll=-.16,n=84000):
+    def __init__(s,w,cx,cy,S,tilt=.2,roll=-.16,n=50000):
         R=w.R; s.w=w; s.c=(cx,cy,S,tilt,roll); q=.79+R.random(n)**1.9*1.25; s.q=q; s.a=R.uniform(0,TAU,n); s.m=np.maximum(1,np.round(4.2/q**1.5+R.uniform(-.5,.5,n))); s.h=R.normal(0,1,n)*(.012+.05*(q-.79)**1.6); s.b=(R.random(n)**2*1.5+.16)*np.exp(-(q-.79)*1.15); s.p=R.uniform(0,TAU,n)
         k=int(n*.42); s.ra=R.uniform(0,TAU,k); far=R.random(k)<.55; s.rq=np.where(far,.63+R.random(k)**2.4*.5,.612+np.abs(R.normal(0,.008,k))); s.ra=np.where(far,-TAU/4+R.normal(0,.85,k),s.ra); s.rm=R.integers(1,3,k)*np.where(R.random(k)<.5,1,1); s.rb=(R.random(k)**2+.12)*np.where(far,np.exp(-(s.rq-.63)*4.2)*1.5,1.5); s.far=far; s.rp=R.uniform(0,TAU,k)
     def place(s,X,Y):
@@ -360,13 +360,13 @@ def wave(k,t,at):
     q=((t/T-at)%1)/.34*1.7-.35; return math.exp(-((k-q)/.2)**2)
 STOPS=[]
 def film(name,form,out,still=False,frames=None):
-    W,H,E,text,live,pills,keys,w=panel(name,form); K=1.25 if form=='wide' else 1.4; o=Out(W,H,K); sh=Sheet(W,H,K); text(sh); base=sh.arr(); ink=Sheet(W,H,K)
+    W,H,E,text,live,pills,keys,w=panel(name,form); K=1.0; o=Out(W,H,K); sh=Sheet(W,H,K); text(sh); base=sh.arr(); ink=Sheet(W,H,K)
     for t_,x,y,s in keys: ink.line(t_,x,y,s,650,anchor='m')
     ink=ink.arr(); quiet=np.clip(glow(np.maximum(base,0),9*K)*2.6,0,1)
     def frame(t):
         for a in (*o.L,o.D,o.S): a[:]=0
         for e in E: e(t,o)
-        q=K/1.25; d=blur(o.L[0],.50*q)*.62+blur(o.L[1],.62*q)*1.15+blur(o.L[2],1.05*q)*3.1; d*=1/(K*K)*1.9
+        q=.84; d=blur(o.L[0],.50*q)*.62+blur(o.L[1],.62*q)*1.15+blur(o.L[2],1.05*q)*3.1; d*=1/(K*K)*1.45
         tx=base
         if live:
             l=Sheet(W,H,K)

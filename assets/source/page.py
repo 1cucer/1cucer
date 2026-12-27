@@ -1,6 +1,6 @@
 """Writes README.md: every picture is a film, with a still for those who prefer less motion."""
 import sys
-D='./assets/film/'; LI='https://www.linkedin.com/'; CO=LI+'company/cucer-'; GH='https://github.com/1cucer/'
+D='./assets/motion/'; LI='https://www.linkedin.com/'; CO=LI+'company/cucer-'; GH='https://github.com/1cucer/'
 def pic(n,alt,url=None,w='100%'):
     M='(prefers-reduced-motion: reduce)'; W='(min-width: 768px)'; K='(prefers-color-scheme: dark)'; s=''
     for still in(1,0):

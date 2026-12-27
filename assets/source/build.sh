@@ -4,7 +4,7 @@
 set -e; here=$(cd "$(dirname "$0")" && pwd); work=$(mktemp -d); cd "$work"; mkdir t out
 for form in wide narrow; do for panel in time hero holdings intelligence red-blocks luxury media rules door; do
   python3 "$here/film.py" $panel $form t
-  for theme in dark light; do bash "$here/encode.sh" $panel-$form $theme 42; done
+  for theme in dark light; do bash "$here/encode.sh" $panel-$form $theme 49; done
   rm t/$panel-$form.gray
 done; done
-mkdir -p "$here/../film"; cp out/*.avif t/*.webp "$here/../film/"; python3 "$here/page.py" "$here/../../README.md"
+mkdir -p "$here/../motion"; cp out/*.avif t/*.webp "$here/../motion/"; python3 "$here/page.py" "$here/../../README.md"
