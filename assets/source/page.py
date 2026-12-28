@@ -14,6 +14,7 @@ o=''.join(pic(f'time{i+1}',f'Cucer {n}, {y}',CO+n.lower(),'25%') for i,(n,y) in 
 o+=pic('hero','The house of Cucer. Some build for the year. We build for generations. Senior AI engineer. Quantitative trader.',LI+'in/cucer')
 o+=pic('holdings','Cucer Holdings. Holdings that outlive us. Private capital, proprietary trading, long-term ownership.',CO+'holdings')
 o+=pic('intelligence','Cucer Intelligence. Intelligence that outlives us. Android and iOS apps, websites, Kotlin Multiplatform, AI assistants, automation and integrations. See the app.',GH+'cucer-intelligence')
+o+=pic('cucer-bank','Cucer Bank, made by Intelligence. One account, 2,000 futures. See which ones a payment brings down. A demo. See the code.',GH+'cucer-bank')
 o+=pic('red-blocks','Red Blocks, made by Intelligence. A falling blocks game in one colour. Android, iOS, desktop and web. See the code.',GH+'red-blocks')
 o+=pic('luxury','Cucer Luxury. Luxury that outlives us. Rare and pre-owned luxury pieces. Jewelry with character.',CO+'luxury')
 o+=pic('media','Cucer Media. Seconds that outlive us. Brand films, founder stories, newsletters and books.',CO+'media')
