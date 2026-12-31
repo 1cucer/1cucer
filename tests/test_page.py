@@ -24,6 +24,11 @@ class Page(unittest.TestCase):
         for url, words in panels:
             self.assertGreater(len(words), 10, url)
 
+    def test_the_opening_leads_into_the_house(self):
+        """The first panel carries the button "Enter the house", so a press must arrive there and not at a person."""
+        opening = re.search(r'<a href="([^"]+)"><picture>(?:(?!</picture>).)*?motion/hero-', PAGE)
+        self.assertEqual(opening[1], "https://github.com/houseofcucer")
+
     def test_visitors_who_prefer_less_motion_get_stills(self):
         for picture in re.findall(r"<picture>.*?</picture>", PAGE):
             sources = re.findall(r'<source(?: media="([^"]*)")? srcset="([^"]+)"', picture)

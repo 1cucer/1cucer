@@ -1,5 +1,6 @@
 """Writes README.md: every picture is a film, with a still for those who prefer less motion."""
 import sys
+HOUSE='https://github.com/houseofcucer' # where the button of the opening leads; one day the website of the house
 D='./assets/motion/'; LI='https://www.linkedin.com/'; CO=LI+'company/cucer-'; GH='https://github.com/1cucer/'
 def pic(n,alt,url=None,w='100%'):
     M='(prefers-reduced-motion: reduce)'; W='(min-width: 768px)'; K='(prefers-color-scheme: dark)'; s=''
@@ -11,7 +12,7 @@ def pic(n,alt,url=None,w='100%'):
     p=f'<picture>{s}<img alt="{alt}" src="{D}{n}-wide-dark.webp" width="{w}" align="top"></picture>'
     return f'<a href="{url}">{p}</a>' if url else p
 o=''.join(pic(f'time{i+1}',f'Cucer {n}, {y}',CO+n.lower(),'25%') for i,(n,y) in enumerate([('Holdings',2221),('Intelligence',2416),('Luxury',2610),('Media',2805)]))
-o+=pic('hero','The house of Cucer. Some build for the year. We build for generations. Senior AI engineer. Quantitative trader.',LI+'in/cucer')
+o+=pic('hero','The house of Cucer. Some build for the year. We build for generations. Senior AI engineer. Quantitative trader. Enter the house.',HOUSE)
 o+=pic('holdings','Cucer Holdings. Holdings that outlive us. Private capital, proprietary trading, long-term ownership.',CO+'holdings')
 o+=pic('intelligence','Cucer Intelligence. Intelligence that outlives us. Android and iOS apps, websites, Kotlin Multiplatform, AI assistants, automation and integrations. See the app.',GH+'cucer-intelligence')
 o+=pic('cucer-bank','Cucer Bank, made by Intelligence. One account, 2,000 futures. See which ones a payment brings down. A demo. See the code.',GH+'cucer-bank')
