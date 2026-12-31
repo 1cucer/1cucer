@@ -1,5 +1,6 @@
 #!/bin/bash
 # Films every panel again, in both shapes and both colours, then writes the page. Takes about 40 minutes.
+# The Cucer Bank panel is not filmed here: its scene is cucer-bank.html, and its films stay as they are.
 # Needs python3 with numpy, numba and Pillow, and ffmpeg with libaom.
 set -e; here=$(cd "$(dirname "$0")" && pwd); work=$(mktemp -d); cd "$work"; mkdir t out
 for form in wide narrow; do for panel in time hero holdings intelligence red-blocks luxury media rules door; do

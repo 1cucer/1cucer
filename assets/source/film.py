@@ -272,13 +272,14 @@ def panel(name,form):
             if k>.02: l.line(yr,X,112,s,300+420*k*(1-min(1,abs(q-round(q))*3)) if 0 else 520,anchor='m',a=k)
             for j,n in enumerate(NAMES): near=math.exp(-((q-j-1)/.33)**2); l.line(n,place(j+1,W),156 if W_ else 148,34 if W_ else 29,420+440*near,anchor='m')
     elif name=='hero':
-        H=800 if W_ else 1130; hx,hy,S,out=(866,322,292,960) if W_ else (392,330,226,660); w=go(H,3,hand(hx,hy,S*1.35,S*.42,S*.36,34)); E.append(Hole(w,hx,hy,S))
+        H=890 if W_ else 1230; hx,hy,S,out=(866,322,292,960) if W_ else (392,330,226,660); w=go(H,3,hand(hx,hy,S*1.35,S*.42,S*.36,34)); E.append(Hole(w,hx,hy,S))
         E.append(Thread(w,Path([(hx+S*1.02,hy-S*.02,7.5),(out+(34 if W_ else 0),hy+S*.98,2.1),(out,H-60,1),(out,H,1)]),density=26,fade=(.22,0)))
         ty,ts=((474,600),130) if W_ else ((690,808),122)
         def text(sh): 
             if W_: sh.line('Some build for the year. We build for generations.',44,672,36,560); sh.line('Senior AI engineer. Quantitative trader.',44,724,36,430)
             else:
                 for i,(l,v) in enumerate([('Some build for the year.',580),('We build for generations.',580),('Senior AI engineer.',430),('Quantitative trader.',430)]): sh.line(l,42,888+i*52+(16 if i>1 else 0),40,v)
+        keys=[pillbox(pills,None,44 if W_ else 42,762 if W_ else 1094,'Enter the house',33 if W_ else 38)]
         live=[('The house',40 if W_ else 38,ty[0],ts,lambda k:300+260*k**2,0),('of Cucer.',40 if W_ else 38,ty[1],ts,lambda k:300+420*k**2,.10)]
     elif name=='holdings':
         H=700 if W_ else 1170; cx,cy,S=(940,360,172) if W_ else (360,350,168); w=go(H,11,hand(cx,cy,S*1.2,S*.7,S*.42,24)); E.append(Cloud(w,monument(w.R,60000),cx,cy+18,S,.34,4,1,light=1.9))
