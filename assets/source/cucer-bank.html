@@ -1,4 +1,4 @@
-<!-- The Cucer Bank panel. It draws with the engine of github.com/1cucer/cucer-bank (engine.js and its .wasm beside this file) and the Red Hat fonts as display.woff2 and text.woff2. ?narrow and ?light choose the shape and the colour; window.draw(t) draws second t of 12. -->
+<!-- The Cucer Bank panel. It draws with the engine of github.com/thecucer/cucer-bank (engine.js and its .wasm beside this file) and the Red Hat fonts as display.woff2 and text.woff2. ?narrow and ?light choose the shape and the colour; window.draw(t) draws second t of 12. -->
 <!doctype html><meta charset=utf-8><style>@font-face{font-family:D;src:url(display.woff2);font-weight:300 900}@font-face{font-family:T;src:url(text.woff2);font-weight:300 700}body{margin:0;background:#000}canvas{display:block}</style><canvas id=c></canvas><div id=ideas></div>
 <script src=engine.js></script><script>
 const q=new URLSearchParams(location.search),narrow=q.has('narrow'),light=q.has('light');const W=narrow?720:1280,H=narrow?1430:860;const c=document.getElementById('c');c.width=W;c.height=H;const g=c.getContext('2d');
