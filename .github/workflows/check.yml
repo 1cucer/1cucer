@@ -1,3 +1,4 @@
+# Runs on every push to main and every pull request: the page, its files and the films behind it.
 name: Check
 on:
   push: { branches: [main] }
@@ -13,4 +14,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
+      # The films are drawn with these. Without them their test would be skipped.
+      - run: pip install numpy numba pillow
       - run: python3 -m unittest discover -v tests

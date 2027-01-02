@@ -1,49 +1,326 @@
-<!-- The Cucer Bank panel. It draws with the engine of github.com/thecucer/cucer-bank (engine.js and its .wasm beside this file) and the Red Hat fonts as display.woff2 and text.woff2. ?narrow and ?light choose the shape and the colour; window.draw(t) draws second t of 12. -->
-<!doctype html><meta charset=utf-8><style>@font-face{font-family:D;src:url(display.woff2);font-weight:300 900}@font-face{font-family:T;src:url(text.woff2);font-weight:300 700}body{margin:0;background:#000}canvas{display:block}</style><canvas id=c></canvas><div id=ideas></div>
-<script src=engine.js></script><script>
-const q=new URLSearchParams(location.search),narrow=q.has('narrow'),light=q.has('light');const W=narrow?720:1280,H=narrow?1430:860;const c=document.getElementById('c');c.width=W;c.height=H;const g=c.getContext('2d');
-const ink=light?'#000':'#e00000',paper=light?'#e00000':'#000';
-let seed=7;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/2**32},gauss=()=>(rnd()+rnd()+rnd()+rnd()-2)/1.0;
-const LOOP=12,ease=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
-(async()=>{const e=await globalThis.launch;e.begin(2026,12,28);const days=e.days(),w=days+1,N=e.count(),B=e.balances(),band=e.bands(),flag=new Float32Array(N);const mid=[...Array(w)].map((_,d)=>band[3*d+1]);e.sinking(890,0,flag);
-let top=0;for(let d=0;d<w;d++)top=Math.max(top,band[3*d+2]);
-// Where the futures stand in the scene. The thread comes in from the scene above and leaves into the one below.
-const L=narrow?{x0:70,x1:668,h:760,r:330,in:660,out:660}:{x0:90,x1:1210,h:744,r:430,in:320,out:320};
-const X=d=>L.x0+(L.x1-L.x0)*d/days,Y=m=>L.h-m/top*(L.h-L.r);
-await Promise.all(['300 80px D','700 80px D','400 30px T','500 30px T','600 30px T'].map(f=>document.fonts.load(f)));
-const smooth=pts=>{const o=[];for(let i=0;i<pts.length-1;i++){const p=[pts[Math.max(0,i-1)],pts[i],pts[i+1],pts[Math.min(pts.length-1,i+2)]];for(let k=0;k<40;k++){const t=k/40,a=j=>.5*(2*p[1][j]+(p[2][j]-p[0][j])*t+(2*p[0][j]-5*p[1][j]+4*p[2][j]-p[3][j])*t*t+(3*p[1][j]-p[0][j]-3*p[2][j]+p[3][j])*t*t*t);o.push([a(0),a(1)])}}o.push(pts.at(-1));return o};
-const sy=Y(mid[0]);const enter=smooth(narrow?[[660,-10],[640,40],[420,96],[180,150],[76,240],[66,sy-40],[70,sy]]:[[318,-10],[330,40],[250,130],[120,230],[70,340],[74,sy-50],[90,sy]]);
-// The day of the deepest place near the way out: there the lost future falls through the ground.
-const od=(L.out-L.x0)/(L.x1-L.x0)*days;let deep=0,bestd=1e9;for(let d=1;d<days;d++)if(mid[d+1]-mid[d]>800&&Math.abs(d-od)<bestd){bestd=Math.abs(d-od);deep=d}
-const leave=(y0)=>smooth([[X(deep),y0],[X(deep)+(L.out-X(deep))*.25,y0+(H-y0)*.3],[L.out-6,y0+(H-y0)*.7],[L.out,H+10]]);
-const dots=[];const M=narrow?30000:42000;for(let i=0;i<M;i++){const u=rnd();dots.push({f:Math.floor(rnd()*N),u,j:gauss(),k:gauss(),s:rnd(),v:Math.ceil(rnd()*2)/days*3})}
-const line=[];for(let i=0;i<9000;i++)line.push({u:rnd(),j:gauss()*(rnd()<.25?2.6:1),s:rnd(),v:1+Math.floor(rnd()*2)});
-const thr=[];for(let i=0;i<9000;i++)thr.push({u:rnd(),j:gauss()*(rnd()<.2?3:1),s:rnd()});
-const stars=[];for(let i=0;i<(narrow?520:620);i++)stars.push({x:rnd()*W,y:rnd()*H,s:rnd(),p:rnd(),v:1+Math.floor(rnd()*2)});const orbs=[];for(let i=0;i<9;i++)orbs.push({x:rnd()*W,y:rnd()*H,r:4+rnd()*5,p:rnd()});
-const emb=[];for(let i=0;i<2600;i++)emb.push({f:Math.floor(rnd()*N),a:rnd(),b:rnd(),s:rnd(),t:rnd()});
-const glow=document.createElement('canvas');glow.width=W/4;glow.height=H/4;const gg=glow.getContext('2d');const lay=document.createElement('canvas');lay.width=W;lay.height=H;const l=lay.getContext('2d');
-const bal=(f,x)=>{const d=Math.min(days-1,Math.floor(x)),r=x-d;return[B[f*w+d]+(B[f*w+d+1]-B[f*w+d])*r,mid[d]+(mid[d+1]-mid[d])*r]};
-window.draw=T=>{const t=T%LOOP;const pay=890*(ease((t-4.2)/.7)-ease((t-8.6)/1.4));const open=.12+.88*(ease(t/2.6)-ease((t-10.6)/1.4));const burn=t-4.4;
-l.clearRect(0,0,W,H);l.fillStyle=ink;const put=(x,y,s,a)=>{l.globalAlpha=a;l.fillRect(x-s/2,y-s/2,s,s)};
-for(const s of stars)put(s.x+6*Math.sin(2*Math.PI*(t/LOOP+s.p)),s.y+5*Math.cos(2*Math.PI*(t/LOOP+s.p)),.8+s.s*1.4,(.25+.4*s.s)*(.7+.3*Math.sin(2*Math.PI*(s.v*t/LOOP+s.p))));
-for(const p of dots){const x=((p.u+p.v*t/LOOP)%1)*days;const[b,m]=bal(p.f,x);const local=Math.min(1,open*1.6);const y=Y(m+(b-m)*local-pay);const below=y>L.h;const dead=flag[p.f]&&pay>10;put(X(x)+p.k*1.1,y+p.j*1.3,.7+p.s*1.1,(below?.85:dead?.3:.62)*(.5+.5*p.s))}
-const mids=x=>{const d=Math.min(days-1,Math.floor(x));return mid[d]+(mid[d+1]-mid[d])*(x-d)-pay};
-for(const p of line){const x=((p.u+p.v*t/LOOP)%1)*days,y=Y(mids(x));put(X(x)+p.j*1.6,y+p.j*1.2,.9+p.s*1.7,.6+.4*p.s)}
-const path=(pts,n,dx,dy)=>{for(let i=0;i<n;i++){const p=thr[i%thr.length],u=((p.u+t/LOOP)%1)*(pts.length-1),k=Math.floor(u),a=pts[k],b=pts[Math.min(k+1,pts.length-1)],r=u-k,nx=-(b[1]-a[1]),ny=b[0]-a[0],q=Math.hypot(nx,ny)||1,wob=2.4*Math.sin(2*Math.PI*(t/LOOP+u/150))*Math.min(1,u/60,(pts.length-1-u)/60);put(a[0]+(b[0]-a[0])*r+nx/q*(p.j*2.4+wob),a[1]+(b[1]-a[1])*r+ny/q*(p.j*2.4+wob)+(dy?dy(u/(pts.length-1)):0),.9+p.s*1.7,.55+.45*p.s)}};
-const drop=Y(mid[0]-pay)-Y(mid[0]);path(enter,6500,0,u=>drop*ease((u-.7)/.3));path(leave(Y(mid[deep]-pay)),narrow?6500:2600);
-if(burn>0&&burn<3.4)for(const p of emb){if(!flag[p.f])continue;const a=burn-p.t*.8;if(a<0||a>2.4)continue;let d=0;while(d<days&&B[p.f*w+d]-890>=0)d++;const x=Math.max(0,Math.min(days,d+(p.a-.6)*12)),[b]=bal(p.f,x);const y=Y(b-890)-40*p.b*a+(26+34*p.s)*a*a;put(X(x)+(p.a-.4)*50*a,y,1+2.6*p.s*p.s,(1-a/2.4)*(1-ease((y-H+110)/90)))}
-const R=narrow?17:21;l.globalAlpha=1;const sun=[X(0),Y(mid[0]-pay)];for(let i=0;i<1400;i++){const p=thr[i],a=2*Math.PI*(p.u+t/LOOP);put(sun[0]+Math.cos(a)*(R+p.j*1.6),sun[1]+Math.sin(a)*(R+p.j*1.6),.9+p.s*1.5,.6+.4*p.s)}
-l.globalAlpha=1;
-g.globalAlpha=1;g.fillStyle=paper;g.fillRect(0,0,W,H);
-gg.clearRect(0,0,glow.width,glow.height);gg.filter='blur(4px)';gg.drawImage(lay,0,0,glow.width,glow.height);g.globalAlpha=light?.55:.75;g.imageSmoothingQuality='high';g.drawImage(glow,0,0,W,H);
-g.globalAlpha=1;g.fillStyle=ink;for(const o of orbs){g.globalAlpha=.3+.2*Math.sin(2*Math.PI*(t/LOOP+o.p));g.beginPath();g.arc(o.x+8*Math.sin(2*Math.PI*(t/LOOP+o.p)),o.y+8*Math.cos(2*Math.PI*(t/LOOP+o.p)),o.r,0,7);g.filter='blur(1.5px)';g.fill();g.filter='none'}
-g.globalAlpha=1;g.drawImage(lay,0,0);
-// The words, in the way of the other scenes: thin at first, bold at the end.
-const ox=narrow?42:654,oy=narrow?960:96;const name=(x,y,size)=>{const word='Cucer Bank',W0=300,W1=800;let i=0;for(const ch of word){g.font=`${Math.round(W0+(W1-W0)*(i<6?0:.25+(i-6)/3*.75))} ${size}px D`;g.fillText(ch,x,y);x+=g.measureText(ch).width-(size*.012);i++}};
-g.fillStyle=ink;g.textBaseline='alphabetic';
-if(narrow){g.font='400 45px T';g.fillText('Made by Intelligence',ox,oy+33);name(ox-4,oy+143,112);g.font='400 36px T';['One account, 2,000 futures.','See which ones a payment','brings down. A demo.'].forEach((s,i)=>g.fillText(s,ox,oy+219+i*52));pill(ox-2,oy+362,310,80,37)}
-else{g.font='400 45px T';g.fillText('Made by Intelligence',ox,oy+34);name(ox-4,oy+142,112);g.font='400 32px T';['One account, 2,000 futures. See which','ones a payment brings down. A demo.'].forEach((s,i)=>g.fillText(s,ox,oy+204+i*45));pill(ox-2,oy+282,269,69,32)}
-function pill(x,y,w,h,s){g.beginPath();g.roundRect(x,y,w,h,h/2);g.fill();g.fillStyle=paper;g.font=`500 ${s}px T`;g.fillText('See the code',x+(w-g.measureText('See the code').width)/2,y+h/2+s*.33)}
-};
-let T=0;const f=()=>{draw(T);T+=1/30;requestAnimationFrame(f)};requestAnimationFrame(f);document.getElementById('ideas').append('');document.getElementById('ideas').innerHTML='<i></i>'})();
+<!--
+  The Cucer Bank panel, one second after the other. It draws with the engine of github.com/thecucer/cucer-bank
+  (engine.js and its .wasm beside this file) and the Red Hat fonts as display.woff2 and text.woff2.
+  ?narrow and ?light choose the shape and the colour, and window.draw(t) draws second t of 12.
+
+  The story: an account becomes 2,000 futures, a camera lens for 890 euros is paid, the futures that cannot bear it
+  fall below zero and burn, the payment is taken back, and the film can start again.
+-->
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: D; src: url(display.woff2); font-weight: 300 900; }
+  @font-face { font-family: T; src: url(text.woff2); font-weight: 300 700; }
+  body { margin: 0; background: #000; }
+  canvas { display: block; }
+</style>
+<canvas id="c"></canvas><div id="ideas"></div>
+<script src="engine.js"></script>
+<script>
+const q = new URLSearchParams(location.search),
+  narrow = q.has("narrow"),
+  light = q.has("light");
+const W = narrow ? 720 : 1280,
+  H = narrow ? 1430 : 860;
+const c = document.getElementById("c");
+c.width = W;
+c.height = H;
+const g = c.getContext("2d");
+const ink = light ? "#000" : "#e00000",
+  paper = light ? "#e00000" : "#000";
+// Chance that is the same in every run, so a film can be made again exactly as it was.
+let seed = 7;
+const rnd = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 2 ** 32;
+  },
+  gauss = () => (rnd() + rnd() + rnd() + rnd() - 2) / 1.0;
+// The film lasts 12 seconds and begins again without a seam.
+const LOOP = 12,
+  ease = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
+(async () => {
+  const e = await globalThis.launch;
+  e.begin(2026, 12, 28);
+  // The engine gives the balance of every future on every day, the usual range, and which futures the payment sinks.
+  const days = e.days(),
+    w = days + 1,
+    N = e.count(),
+    B = e.balances(),
+    band = e.bands(),
+    flag = new Float32Array(N);
+  const mid = [...Array(w)].map((_, d) => band[3 * d + 1]);
+  e.sinking(890, 0, flag);
+  let top = 0;
+  for (let d = 0; d < w; d++) top = Math.max(top, band[3 * d + 2]);
+  // Where the futures stand in the scene. The thread comes in from the scene above and leaves into the one below.
+  const L = narrow
+    ? { x0: 70, x1: 668, h: 760, r: 330, in: 660, out: 660 }
+    : { x0: 90, x1: 1210, h: 744, r: 430, in: 320, out: 320 };
+  // From a day and an amount to a place in the picture.
+  const X = (d) => L.x0 + ((L.x1 - L.x0) * d) / days,
+    Y = (m) => L.h - (m / top) * (L.h - L.r);
+  await Promise.all(["300 80px D", "700 80px D", "400 30px T", "500 30px T", "600 30px T"].map((f) => document.fonts.load(f)));
+  // A soft curve through the points (Catmull-Rom), as forty short pieces between two of them.
+  const smooth = (pts) => {
+    const o = [];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p = [pts[Math.max(0, i - 1)], pts[i], pts[i + 1], pts[Math.min(pts.length - 1, i + 2)]];
+      for (let k = 0; k < 40; k++) {
+        const t = k / 40,
+          a = (j) =>
+            0.5 *
+            (2 * p[1][j] +
+              (p[2][j] - p[0][j]) * t +
+              (2 * p[0][j] - 5 * p[1][j] + 4 * p[2][j] - p[3][j]) * t * t +
+              (3 * p[1][j] - p[0][j] - 3 * p[2][j] + p[3][j]) * t * t * t);
+        o.push([a(0), a(1)]);
+      }
+    }
+    o.push(pts.at(-1));
+    return o;
+  };
+  const sy = Y(mid[0]);
+  // The way of the thread from the scene above to the first day.
+  const enter = smooth(
+    narrow
+      ? [
+          [660, -10],
+          [640, 40],
+          [420, 96],
+          [180, 150],
+          [76, 240],
+          [66, sy - 40],
+          [70, sy],
+        ]
+      : [
+          [318, -10],
+          [330, 40],
+          [250, 130],
+          [120, 230],
+          [70, 340],
+          [74, sy - 50],
+          [90, sy],
+        ],
+  );
+  // The day of the deepest place near the way out: there the lost future falls through the ground.
+  const od = ((L.out - L.x0) / (L.x1 - L.x0)) * days;
+  let deep = 0,
+    bestd = 1e9;
+  for (let d = 1; d < days; d++)
+    if (mid[d + 1] - mid[d] > 800 && Math.abs(d - od) < bestd) {
+      bestd = Math.abs(d - od);
+      deep = d;
+    }
+  // The way of the thread from the lost future to the scene below.
+  const leave = (y0) =>
+    smooth([
+      [X(deep), y0],
+      [X(deep) + (L.out - X(deep)) * 0.25, y0 + (H - y0) * 0.3],
+      [L.out - 6, y0 + (H - y0) * 0.7],
+      [L.out, H + 10],
+    ]);
+  // The particles: those that run along the futures, along the middle future, along the thread, and the quiet ones.
+  const dots = [];
+  const M = narrow ? 30000 : 42000;
+  for (let i = 0; i < M; i++) {
+    const u = rnd();
+    dots.push({ f: Math.floor(rnd() * N), u, j: gauss(), k: gauss(), s: rnd(), v: (Math.ceil(rnd() * 2) / days) * 3 });
+  }
+  const line = [];
+  for (let i = 0; i < 9000; i++)
+    line.push({ u: rnd(), j: gauss() * (rnd() < 0.25 ? 2.6 : 1), s: rnd(), v: 1 + Math.floor(rnd() * 2) });
+  const thr = [];
+  for (let i = 0; i < 9000; i++) thr.push({ u: rnd(), j: gauss() * (rnd() < 0.2 ? 3 : 1), s: rnd() });
+  const stars = [];
+  for (let i = 0; i < (narrow ? 520 : 620); i++)
+    stars.push({ x: rnd() * W, y: rnd() * H, s: rnd(), p: rnd(), v: 1 + Math.floor(rnd() * 2) });
+  const orbs = [];
+  for (let i = 0; i < 9; i++) orbs.push({ x: rnd() * W, y: rnd() * H, r: 4 + rnd() * 5, p: rnd() });
+  // What a burning future breaks into.
+  const emb = [];
+  for (let i = 0; i < 2600; i++) emb.push({ f: Math.floor(rnd() * N), a: rnd(), b: rnd(), s: rnd(), t: rnd() });
+  // A small copy of the picture that is blurred and laid behind it as light, and a sheet for all particles.
+  const glow = document.createElement("canvas");
+  glow.width = W / 4;
+  glow.height = H / 4;
+  const gg = glow.getContext("2d");
+  const lay = document.createElement("canvas");
+  lay.width = W;
+  lay.height = H;
+  const l = lay.getContext("2d");
+  // The balance of future f, and of the middle one, at a moment between two days.
+  const bal = (f, x) => {
+    const d = Math.min(days - 1, Math.floor(x)),
+      r = x - d;
+    return [B[f * w + d] + (B[f * w + d + 1] - B[f * w + d]) * r, mid[d] + (mid[d + 1] - mid[d]) * r];
+  };
+  /** Draws one moment of the film. It depends on nothing but the time, so every picture can be made on its own. */
+  window.draw = (T) => {
+    const t = T % LOOP;
+    // What happens when: the payment is made after 4.2 seconds and taken back after 8.6, and the futures open and
+    // close.
+    const pay = 890 * (ease((t - 4.2) / 0.7) - ease((t - 8.6) / 1.4));
+    const open = 0.12 + 0.88 * (ease(t / 2.6) - ease((t - 10.6) / 1.4));
+    const burn = t - 4.4;
+    l.clearRect(0, 0, W, H);
+    l.fillStyle = ink;
+    // One particle: a small square with a size and a strength.
+    const put = (x, y, s, a) => {
+      l.globalAlpha = a;
+      l.fillRect(x - s / 2, y - s / 2, s, s);
+    };
+    for (const s of stars)
+      put(
+        s.x + 6 * Math.sin(2 * Math.PI * (t / LOOP + s.p)),
+        s.y + 5 * Math.cos(2 * Math.PI * (t / LOOP + s.p)),
+        0.8 + s.s * 1.4,
+        (0.25 + 0.4 * s.s) * (0.7 + 0.3 * Math.sin(2 * Math.PI * ((s.v * t) / LOOP + s.p))),
+      );
+    for (const p of dots) {
+      const x = ((p.u + (p.v * t) / LOOP) % 1) * days;
+      const [b, m] = bal(p.f, x);
+      const local = Math.min(1, open * 1.6);
+      const y = Y(m + (b - m) * local - pay);
+      const below = y > L.h;
+      const dead = flag[p.f] && pay > 10;
+      put(X(x) + p.k * 1.1, y + p.j * 1.3, 0.7 + p.s * 1.1, (below ? 0.85 : dead ? 0.3 : 0.62) * (0.5 + 0.5 * p.s));
+    }
+    // The middle future with the payment in it.
+    const mids = (x) => {
+      const d = Math.min(days - 1, Math.floor(x));
+      return mid[d] + (mid[d + 1] - mid[d]) * (x - d) - pay;
+    };
+    for (const p of line) {
+      const x = ((p.u + (p.v * t) / LOOP) % 1) * days,
+        y = Y(mids(x));
+      put(X(x) + p.j * 1.6, y + p.j * 1.2, 0.9 + p.s * 1.7, 0.6 + 0.4 * p.s);
+    }
+    // Lets n particles run along a curve. They sway a little, and dy moves the curve down where it is needed.
+    const path = (pts, n, dx, dy) => {
+      for (let i = 0; i < n; i++) {
+        const p = thr[i % thr.length],
+          u = ((p.u + t / LOOP) % 1) * (pts.length - 1),
+          k = Math.floor(u),
+          a = pts[k],
+          b = pts[Math.min(k + 1, pts.length - 1)],
+          r = u - k,
+          nx = -(b[1] - a[1]),
+          ny = b[0] - a[0],
+          q = Math.hypot(nx, ny) || 1,
+          wob = 2.4 * Math.sin(2 * Math.PI * (t / LOOP + u / 150)) * Math.min(1, u / 60, (pts.length - 1 - u) / 60);
+        put(
+          a[0] + (b[0] - a[0]) * r + (nx / q) * (p.j * 2.4 + wob),
+          a[1] + (b[1] - a[1]) * r + (ny / q) * (p.j * 2.4 + wob) + (dy ? dy(u / (pts.length - 1)) : 0),
+          0.9 + p.s * 1.7,
+          0.55 + 0.45 * p.s,
+        );
+      }
+    };
+    // The end of the incoming thread goes down together with the sun.
+    const drop = Y(mid[0] - pay) - Y(mid[0]);
+    path(enter, 6500, 0, (u) => drop * ease((u - 0.7) / 0.3));
+    path(leave(Y(mid[deep] - pay)), narrow ? 6500 : 2600);
+    // Every sunk future breaks on the day it falls below zero. Its pieces rise a little and then fall.
+    if (burn > 0 && burn < 3.4)
+      for (const p of emb) {
+        if (!flag[p.f]) continue;
+        const a = burn - p.t * 0.8;
+        if (a < 0 || a > 2.4) continue;
+        let d = 0;
+        while (d < days && B[p.f * w + d] - 890 >= 0) d++;
+        const x = Math.max(0, Math.min(days, d + (p.a - 0.6) * 12)),
+          [b] = bal(p.f, x);
+        const y = Y(b - 890) - 40 * p.b * a + (26 + 34 * p.s) * a * a;
+        put(X(x) + (p.a - 0.4) * 50 * a, y, 1 + 2.6 * p.s * p.s, (1 - a / 2.4) * (1 - ease((y - H + 110) / 90)));
+      }
+    // The sun stands on today's balance.
+    const R = narrow ? 17 : 21;
+    l.globalAlpha = 1;
+    const sun = [X(0), Y(mid[0] - pay)];
+    for (let i = 0; i < 1400; i++) {
+      const p = thr[i],
+        a = 2 * Math.PI * (p.u + t / LOOP);
+      put(sun[0] + Math.cos(a) * (R + p.j * 1.6), sun[1] + Math.sin(a) * (R + p.j * 1.6), 0.9 + p.s * 1.5, 0.6 + 0.4 * p.s);
+    }
+    l.globalAlpha = 1;
+    g.globalAlpha = 1;
+    g.fillStyle = paper;
+    g.fillRect(0, 0, W, H);
+    // On the ground lie, from back to front: the light, the dots near the lens, and the particles.
+    gg.clearRect(0, 0, glow.width, glow.height);
+    gg.filter = "blur(4px)";
+    gg.drawImage(lay, 0, 0, glow.width, glow.height);
+    g.globalAlpha = light ? 0.55 : 0.75;
+    g.imageSmoothingQuality = "high";
+    g.drawImage(glow, 0, 0, W, H);
+    g.globalAlpha = 1;
+    g.fillStyle = ink;
+    for (const o of orbs) {
+      g.globalAlpha = 0.3 + 0.2 * Math.sin(2 * Math.PI * (t / LOOP + o.p));
+      g.beginPath();
+      g.arc(o.x + 8 * Math.sin(2 * Math.PI * (t / LOOP + o.p)), o.y + 8 * Math.cos(2 * Math.PI * (t / LOOP + o.p)), o.r, 0, 7);
+      g.filter = "blur(1.5px)";
+      g.fill();
+      g.filter = "none";
+    }
+    g.globalAlpha = 1;
+    g.drawImage(lay, 0, 0);
+    // The words, in the way of the other scenes: thin at first, bold at the end.
+    const ox = narrow ? 42 : 654,
+      oy = narrow ? 960 : 96;
+    // Writes the name letter by letter: thin at first, bold at the end.
+    const name = (x, y, size) => {
+      const word = "Cucer Bank",
+        W0 = 300,
+        W1 = 800;
+      let i = 0;
+      for (const ch of word) {
+        g.font = `${Math.round(W0 + (W1 - W0) * (i < 6 ? 0 : 0.25 + ((i - 6) / 3) * 0.75))} ${size}px D`;
+        g.fillText(ch, x, y);
+        x += g.measureText(ch).width - size * 0.012;
+        i++;
+      }
+    };
+    g.fillStyle = ink;
+    g.textBaseline = "alphabetic";
+    if (narrow) {
+      g.font = "400 45px T";
+      g.fillText("Made by Intelligence", ox, oy + 33);
+      name(ox - 4, oy + 143, 112);
+      g.font = "400 36px T";
+      ["One account, 2,000 futures.", "See which ones a payment", "brings down. A demo."].forEach((s, i) =>
+        g.fillText(s, ox, oy + 219 + i * 52),
+      );
+      pill(ox - 2, oy + 362, 310, 80, 37);
+    } else {
+      g.font = "400 45px T";
+      g.fillText("Made by Intelligence", ox, oy + 34);
+      name(ox - 4, oy + 142, 112);
+      g.font = "400 32px T";
+      ["One account, 2,000 futures. See which", "ones a payment brings down. A demo."].forEach((s, i) =>
+        g.fillText(s, ox, oy + 204 + i * 45),
+      );
+      pill(ox - 2, oy + 282, 269, 69, 32);
+    }
+    // The button, with its words cut out of it.
+    function pill(x, y, w, h, s) {
+      g.beginPath();
+      g.roundRect(x, y, w, h, h / 2);
+      g.fill();
+      g.fillStyle = paper;
+      g.font = `500 ${s}px T`;
+      g.fillText("See the code", x + (w - g.measureText("See the code").width) / 2, y + h / 2 + s * 0.33);
+    }
+  };
+  // Opened by hand, the page plays the film. The films themselves are made by calling draw for every picture.
+  let T = 0;
+  const f = () => {
+    draw(T);
+    T += 1 / 30;
+    requestAnimationFrame(f);
+  };
+  requestAnimationFrame(f);
+  document.getElementById("ideas").append("");
+  document.getElementById("ideas").innerHTML = "<i></i>";
+})();
 </script>
