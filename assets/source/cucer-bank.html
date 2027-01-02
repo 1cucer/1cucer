@@ -2,7 +2,7 @@
 <!doctype html><meta charset=utf-8><style>@font-face{font-family:D;src:url(display.woff2);font-weight:300 900}@font-face{font-family:T;src:url(text.woff2);font-weight:300 700}body{margin:0;background:#000}canvas{display:block}</style><canvas id=c></canvas><div id=ideas></div>
 <script src=engine.js></script><script>
 const q=new URLSearchParams(location.search),narrow=q.has('narrow'),light=q.has('light');const W=narrow?720:1280,H=narrow?1430:860;const c=document.getElementById('c');c.width=W;c.height=H;const g=c.getContext('2d');
-const ink=light?'#000':'#e71419',paper=light?'#e71419':'#000';
+const ink=light?'#000':'#e00000',paper=light?'#e00000':'#000';
 let seed=7;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/2**32},gauss=()=>(rnd()+rnd()+rnd()+rnd()-2)/1.0;
 const LOOP=12,ease=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
 (async()=>{const e=await globalThis.launch;e.begin(2026,12,28);const days=e.days(),w=days+1,N=e.count(),B=e.balances(),band=e.bands(),flag=new Float32Array(N);const mid=[...Array(w)].map((_,d)=>band[3*d+1]);e.sinking(890,0,flag);

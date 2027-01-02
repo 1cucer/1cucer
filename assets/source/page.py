@@ -21,4 +21,4 @@ o+=pic('luxury','Cucer Luxury. Luxury that outlives us. Rare and pre-owned luxur
 o+=pic('media','Cucer Media. Seconds that outlive us. Brand films, founder stories, newsletters and books.',CO+'media')
 o+=pic('rules','Built with AI, finished by hand. Rarity over quantity. Risk first. Return second. Every piece, yours to keep.',LI+'in/cucer')
 o+=pic('door','The door. For founders, brands and collectors who think in decades, not quarters. Message me.',LI+'in/cucer')
-open(sys.argv[1],'w').write(f'<p align="center">{o}</p>\n\n<p align="center"><img alt="Profile views" src="https://komarev.com/ghpvc/?username=thecucer&base=110&color=E71419&style=flat-square&label=visitors+to+the+house"></p>\n')
+open(sys.argv[1],'w').write(f'<p align="center">{o}</p>\n\n<p align="center"><img alt="Profile views" src="https://komarev.com/ghpvc/?username=thecucer&base=110&color=E00000&style=flat-square&label=visitors+to+the+house"></p>\n')

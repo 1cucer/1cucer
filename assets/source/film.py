@@ -8,7 +8,7 @@ import numpy as np
 from numba import njit, prange
 from PIL import Image, ImageDraw, ImageFont
 HERE=os.path.dirname(os.path.abspath(__file__)); TAU=math.tau; T=12.; FPS=30; N=int(T*FPS)
-RED=np.array([231,20,25],np.float32); BLACK=np.zeros(3,np.float32)
+RED=np.array([224,0,0],np.float32); BLACK=np.zeros(3,np.float32)
 
 # ---------- drawing ----------
 @njit(fastmath=True,cache=True)
